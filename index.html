@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dibarber - Curso de Barbearia Online | Torna-te um Profissional</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: #08090E;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.1.1",
+    "react-dom/client": "https://aistudiocdn.com/react-dom@^19.1.1/client",
+    "react/": "https://aistudiocdn.com/react@^19.1.1/",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/"
+  }
+}
+</script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="text/babel" data-type="module">
+// Bundled Application Code
+// All TSX files have been combined into this single script to allow
+// the application to run from the local filesystem (file:// protocol).
+
+import React, { useState, useEffect, useRef } from 'react';
+import ReactDOM from 'react-dom/client';
+
+// --- From components/icons.tsx ---
+const ShieldCheckIcon = (props) => (
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" {...props}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.286zm0 13.036h.008v.008h-.008v-.008z" />
+    </svg>
+);
+const UsersIcon = (props) => (
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" {...props}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-4.598m-1.5-6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0z" />
+    </svg>
+);
+const SoundOnIcon = (props) => (
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" {...props}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
+    </svg>
+);
+const SoundOffIcon = (props) => (
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" {...props}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M17.25 9.75L19.5 12m0 0l2.25 2.25M19.5 12l-2.25 2.25M19.5 12l2.25-2.25M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
+    </svg>
+);
+const PlayIcon = (props) => (
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" {...props}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z" />
+    </svg>
+);
+const PauseIcon = (props) => (
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" {...props}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 5.25v13.5m-6-13.5v13.5" />
+    </svg>
+);
+const BookOpenIcon = (props) => (
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" {...props}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+    </svg>
+);
+const ScissorsIcon = (props) => (
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" {...props}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M7.848 8.25l1.536.887M7.848 8.25a3 3 0 11-5.196-3 3 3 0 015.196 3zm1.536.887l1.157 3.472a1.5 1.5 0 00.828 1.025l3.472 1.157m0 0l.887 1.536a3 3 0 11-5.196 3 3 3 0 015.196-3zm.887-1.536l-1.157-3.472a1.5 1.5 0 00-.828-1.025L10.5 5.25m0 0l-1.536-.887a3 3 0 115.196-3 3 3 0 01-5.196 3z" />
+    </svg>
+);
+const SmileIcon = (props) => (
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" {...props}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M15.182 15.182a4.5 4.5 0 01-6.364 0M21 12a9 9 0 11-18 0 9 9 0 0118 0zM9 9.75h.008v.008H9v-.008zm6 0h.008v.008H15v-.008z" />
+    </svg>
+);
+const BriefcaseIcon = (props) => (
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" {...props}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M20.25 14.15v4.075c0 1.313-.964 2.508-2.32 2.73-1.05.174-2.12.295-3.21.365-1.243.08-2.5.12-3.78.12-1.28 0-2.537-.04-3.78-.12-1.09-.07-2.16-.191-3.21-.365C3.964 20.733 3 19.538 3 18.225V14.15M16.5 21V3.75A2.25 2.25 0 0014.25 1.5h-4.5A2.25 2.25 0 007.5 3.75V21m6-12h.008v.008H13.5v-.008zm-3 0h.008v.008H10.5v-.008zm-3 0h.008v.008H7.5v-.008z" />
+    </svg>
+);
+const PhoneIcon = (props) => (
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" {...props}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 6.75z" />
+    </svg>
+);
+const ClockIcon = (props) => (
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" {...props}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+    </svg>
+);
+const StarIcon = (props) => (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" {...props}>
+        <path fillRule="evenodd" d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.007 5.404.433c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.433 2.082-5.007z" clipRule="evenodd" />
+    </svg>
+);
+const PlusIcon = (props) => (
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" {...props}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+    </svg>
+);
+const MenuIcon = (props) => (
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" {...props}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+    </svg>
+);
+const XIcon = (props) => (
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" {...props}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+    </svg>
+);
+const TwitterIcon = (props) => (
+    <svg fill="currentColor" viewBox="0 0 24 24" {...props}>
+        <path d="M23.643 4.937c-.835.37-1.732.62-2.675.733.962-.576 1.7-1.49 2.048-2.578-.9.534-1.897.922-2.958 1.13-.85-.904-2.06-1.47-3.4-1.47-2.572 0-4.658 2.086-4.658 4.66 0 .364.042.718.12 1.06-3.873-.195-7.304-2.05-9.602-4.868-.4.69-.63 1.49-.63 2.342 0 1.616.823 3.043 2.072 3.878-.764-.025-1.482-.234-2.11-.583v.06c0 2.257 1.605 4.14 3.737 4.568-.39.106-.803.163-1.227.163-.3 0-.593-.028-.877-.082.593 1.85 2.313 3.198 4.352 3.234-1.595 1.25-3.604 1.995-5.786 1.995-.376 0-.747-.022-1.112-.065 2.062 1.32 4.507 2.09 7.14 2.09 8.57 0 13.255-7.098 13.255-13.254 0-.2-.005-.402-.014-.602.91-.658 1.7-1.477 2.323-2.41z" />
+    </svg>
+);
+const InstagramIcon = (props) => (
+    <svg fill="currentColor" viewBox="0 0 24 24" {...props}>
+        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.162 6.162 6.162 6.162-2.759 6.162-6.162-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44 1.441-.645 1.441-1.44-.645-1.44-1.441-1.44z" />
+    </svg>
+);
+const FacebookIcon = (props) => (
+    <svg fill="currentColor" viewBox="0 0 24 24" {...props}>
+        <path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v2.385z" />
+    </svg>
+);
+
+// --- From components/Header.tsx ---
+const navLinks = [
+    { href: "#inicio", label: "Início" },
+    { href: "#vantagens", label: "Vantagens" },
+    { href: "#avaliacoes", label: "Avaliações" },
+    { href: "#planos", label: "Planos" },
+    { href: "#faq", label: "FAQ" },
+];
+const Header = () => {
+    const [isOpen, setIsOpen] = useState(false);
+    const [isScrolled, setIsScrolled] = useState(false);
+    useEffect(() => {
+        const handleScroll = () => {
+            setIsScrolled(window.scrollY > 10);
+        };
+        window.addEventListener('scroll', handleScroll);
+        return () => window.removeEventListener('scroll', handleScroll);
+    }, []);
+    const handleLinkClick = (e, href) => {
+        e.preventDefault();
+        const targetElement = document.querySelector(href);
+        if (targetElement) {
+            const headerOffset = 80; // height of the sticky header
+            const elementPosition = targetElement.getBoundingClientRect().top;
+            const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+      
+            window.scrollTo({
+              top: offsetPosition,
+              behavior: "smooth"
+            });
+        }
+        setIsOpen(false);
+    };
+    return (
+        <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled || isOpen ? 'bg-[#08090E]/80 backdrop-blur-lg border-b border-white/10' : 'bg-transparent'}`}>
+            <div className="container mx-auto px-6">
+                <div className="flex items-center justify-between h-20">
+                    <a href="#inicio" onClick={(e) => handleLinkClick(e, "#inicio")} className="text-2xl font-bold text-white tracking-wider">
+                        DIBARBER
+                    </a>
+                    <nav className="hidden md:flex items-center space-x-8">
+                        {navLinks.map((link) => (
+                            <a key={link.href} href={link.href} onClick={(e) => handleLinkClick(e, link.href)} className="text-gray-300 hover:text-white transition-colors">
+                                {link.label}
+                            </a>
+                        ))}
+                    </nav>
+                    <div className="hidden md:block">
+                        <a href="#planos" onClick={(e) => handleLinkClick(e, "#planos")} className="bg-blue-600 text-white font-bold px-6 py-2.5 rounded-lg transition-colors hover:bg-blue-500">
+                            Começar
+                        </a>
+                    </div>
+                    <div className="md:hidden">
+                        <button onClick={() => setIsOpen(!isOpen)} className="text-white">
+                            {isOpen ? <XIcon className="w-6 h-6" /> : <MenuIcon className="w-6 h-6" />}
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div className={`md:hidden transition-all duration-300 ease-in-out ${isOpen ? 'max-h-screen py-4' : 'max-h-0'} overflow-hidden`}>
+                <nav className="flex flex-col items-center space-y-4 px-6">
+                    {navLinks.map((link) => (
+                        <a key={link.href} href={link.href} onClick={(e) => handleLinkClick(e, link.href)} className="text-gray-300 hover:text-white transition-colors text-lg">
+                            {link.label}
+                        </a>
+                    ))}
+                     <a href="#planos" onClick={(e) => handleLinkClick(e, "#planos")} className="w-full text-center mt-4 bg-blue-600 text-white font-bold px-6 py-3 rounded-lg transition-colors hover:bg-blue-500">
+                        Começar
+                    </a>
+                </nav>
+            </div>
+        </header>
+    );
+};
+
+// --- From components/Hero.tsx ---
+const Hero = () => {
+  return (
+    <section id="inicio" className="relative text-center py-24 md:py-32 lg:py-40 overflow-hidden">
+      <div 
+        className="absolute inset-0 opacity-50"
+        style={{
+          backgroundImage: 'conic-gradient(from 180deg at 50% 70%, #08090E, #0c2e6b, #08090E)'
+        }}
+      ></div>
+      <div className="container mx-auto px-6 relative z-10">
+        <div className="inline-flex items-center bg-blue-500/10 border border-blue-500/30 rounded-full px-4 py-1.5 text-sm text-blue-300 mb-6">
+          <span className="bg-blue-500 text-white text-xs font-bold mr-3 px-2 py-0.5 rounded-full">NOVO</span>
+          <span>A VERSÃO 2.0 DO CURSO COMPLETO</span>
+          <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 ml-2" fill="none" viewBox="0 0 24" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" />
+          </svg>
+        </div>
+        <h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold text-white tracking-tighter leading-tight mb-6">
+          Domina a Arte da Barbearia <br/> a Partir de Casa
+        </h1>
+        <p className="max-w-3xl mx-auto text-lg md:text-xl text-gray-400 mb-10">
+          Descobre o método comprovado para criar, gerir e escalar a tua própria barbearia. Transforma a tua paixão em lucro real com o nosso programa passo a passo!
+        </p>
+        <a 
+          href="#planos" 
+          className="bg-blue-600 text-white font-bold text-lg px-10 py-4 rounded-xl shadow-[0_0_30px] shadow-blue-600/50 transition-all duration-300 hover:bg-blue-500 hover:shadow-blue-500/70 transform hover:-translate-y-1"
+        >
+          Quero ser um DIBARBER!
+        </a>
+        <div className="mt-8 flex items-center justify-center space-x-6 text-sm text-gray-400">
+            <div className="flex items-center space-x-2">
+                <ShieldCheckIcon className="w-5 h-5 text-green-400" />
+                <span>Garantia de 15 dias</span>
+            </div>
+            <div className="flex items-center space-x-2">
+                <UsersIcon className="w-5 h-5 text-blue-400" />
+                <span>+500 alunos de sucesso</span>
+            </div>
+        </div>
+      </div>
+      <div className="absolute bottom-0 left-0 w-full h-40 bg-gradient-to-t from-[#08090E] to-transparent"></div>
+    </section>
+  );
+};
+
+// --- From components/VideoSection.tsx ---
+const VideoSection = () => {
+    const [player, setPlayer] = useState(null);
+    const [isPlaying, setIsPlaying] = useState(false);
+    const [isMuted, setIsMuted] = useState(true);
+    const [volume, setVolume] = useState(0);
+    const [progress, setProgress] = useState(0);
+    const [showControls, setShowControls] = useState(false);
+    const [showInitialMuteButton, setShowInitialMuteButton] = useState(true);
+    const playerContainerRef = useRef(null);
+    const progressIntervalRef = useRef(null);
+    useEffect(() => {
+        const loadYouTubeAPI = () => {
+            if (!window.YT) {
+                const tag = document.createElement('script');
+                tag.src = "https://www.youtube.com/iframe_api";
+                document.body.appendChild(tag);
+            }
+        };
+        const createPlayer = () => {
+            if (playerContainerRef.current) {
+                 // Ensure the container is empty before creating a new player
+                playerContainerRef.current.innerHTML = '';
+                const playerNode = document.createElement('div');
+                playerContainerRef.current.appendChild(playerNode);
+                const newPlayer = new window.YT.Player(playerNode, {
+                    videoId: 'hWq1YEe__sc',
+                    width: '100%',
+                    height: '100%',
+                    playerVars: {
+                        autoplay: 1,
+                        controls: 0,
+                        loop: 1,
+                        playlist: 'hWq1YEe__sc',
+                        showinfo: 0,
+                        modestbranding: 1,
+                        rel: 0,
+                        mute: 1,
+                    },
+                    events: {
+                        'onReady': onPlayerReady,
+                        'onStateChange': onPlayerStateChange,
+                    },
+                });
+                setPlayer(newPlayer);
+            }
+        };
+        window.onYouTubeIframeAPIReady = createPlayer;
+        if (window.YT && window.YT.Player) {
+            createPlayer();
+        } else {
+            loadYouTubeAPI();
+        }
+        return () => {
+            if (player) {
+                player.destroy();
+            }
+            if (progressIntervalRef.current) {
+                clearInterval(progressIntervalRef.current);
+            }
+        };
+    }, []);
+    const onPlayerReady = (event) => {
+        event.target.playVideo();
+        setIsMuted(event.target.isMuted());
+        setVolume(event.target.getVolume());
+    };
+    const onPlayerStateChange = (event) => {
+        const state = event.data;
+        setIsPlaying(state === window.YT.PlayerState.PLAYING);
+    };
+    useEffect(() => {
+        if (isPlaying && player) {
+            progressIntervalRef.current = window.setInterval(() => {
+                const currentTime = player.getCurrentTime();
+                const duration = player.getDuration();
+                if (duration > 0) {
+                    setProgress((currentTime / duration) * 100);
+                }
+            }, 250);
+        } else {
+            if (progressIntervalRef.current) {
+                clearInterval(progressIntervalRef.current);
+            }
+        }
+        return () => {
+            if (progressIntervalRef.current) {
+                clearInterval(progressIntervalRef.current);
+            }
+        };
+    }, [isPlaying, player]);
+    const togglePlay = () => {
+        if (player) {
+            isPlaying ? player.pauseVideo() : player.playVideo();
+        }
+    };
+    const toggleSoundInitial = () => {
+        if (player) {
+            player.unMute();
+            player.setVolume(50);
+            player.seekTo(0);
+            player.playVideo();
+            setIsMuted(false);
+            setVolume(50);
+            setShowInitialMuteButton(false);
+            setShowControls(true);
+        }
+    };
+    const toggleMute = () => {
+        if (player) {
+            if (player.isMuted()) {
+                player.unMute();
+                setIsMuted(false);
+                setVolume(player.getVolume());
+            } else {
+                player.mute();
+                setIsMuted(true);
+                setVolume(0);
+            }
+        }
+    };
+    const handleVolumeChange = (e) => {
+        const newVolume = Number(e.target.value);
+        setVolume(newVolume);
+        if (player) {
+            player.setVolume(newVolume);
+            if (newVolume > 0 && player.isMuted()) {
+                player.unMute();
+                setIsMuted(false);
+            } else if (newVolume === 0 && !player.isMuted()) {
+                player.mute();
+                setIsMuted(true);
+            }
+        }
+    };
+    const handleProgressClick = (e) => {
+        if (player) {
+            const bar = e.currentTarget;
+            const clickPosition = e.clientX - bar.getBoundingClientRect().left;
+            const barWidth = bar.offsetWidth;
+            const seekFraction = clickPosition / barWidth;
+            player.seekTo(player.getDuration() * seekFraction, true);
+        }
+    };
+    return (
+        <section className="py-16 md:py-24">
+            <div className="container mx-auto px-6">
+                <div
+                    className="max-w-4xl mx-auto p-2 rounded-2xl bg-gradient-to-b from-gray-800/50 to-gray-900/50 shadow-2xl shadow-black/50 ring-1 ring-white/10"
+                    onMouseEnter={() => setShowControls(true)}
+                    onMouseLeave={() => setShowControls(false)}
+                >
+                    <div className="aspect-video rounded-xl overflow-hidden relative group">
+                        <div ref={playerContainerRef} className="w-full h-full absolute inset-0"></div>
+                        <div className="absolute inset-0 bg-black/10 pointer-events-none"></div>
+                        {showInitialMuteButton && (
+                            <div className="absolute top-4 right-4 z-20">
+                                <button
+                                    onClick={toggleSoundInitial}
+                                    className="bg-black/70 text-white text-sm px-3 py-2 rounded-md transition hover:bg-black flex items-center space-x-2"
+                                >
+                                    <SoundOffIcon className="h-5 w-5" />
+                                    <span>Ativar som</span>
+                                </button>
+                            </div>
+                        )}
+                        <div className={`absolute bottom-0 left-0 right-0 p-4 z-10 bg-gradient-to-t from-black/70 to-transparent transition-opacity duration-300 ${showControls && !showInitialMuteButton ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}>
+                            <div className="w-full h-1.5 bg-white/20 rounded-full cursor-pointer group/progress mb-3" onClick={handleProgressClick}>
+                                <div className="h-full bg-blue-500 rounded-full relative transition-all duration-100" style={{ width: `${progress}%` }}>
+                                    <div className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 w-3.5 h-3.5 bg-white rounded-full opacity-0 group-hover/progress:opacity-100 transition-opacity"></div>
+                                </div>
+                            </div>
+                            <div className="flex items-center justify-between">
+                                <div className="flex items-center gap-4">
+                                    <button onClick={togglePlay} className="text-white">
+                                        {isPlaying ? <PauseIcon className="h-6 w-6" /> : <PlayIcon className="h-6 w-6" />}
+                                    </button>
+                                    <div className="flex items-center group/volume">
+                                        <button onClick={toggleMute} className="text-white">
+                                            {volume > 0 ? <SoundOnIcon className="h-6 w-6" /> : <SoundOffIcon className="h-6 w-6" />}
+                                        </button>
+                                        <div className="w-0 group-hover/volume:w-24 transition-[width] duration-300 overflow-hidden ml-2">
+                                            <input
+                                                type="range"
+                                                min="0"
+                                                max="100"
+                                                value={volume}
+                                                onChange={handleVolumeChange}
+                                                className="w-full h-1.5 bg-white/30 rounded-lg appearance-none cursor-pointer accent-blue-500"
+                                            />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    );
+};
+
+// --- From components/Benefits.tsx ---
+const benefitsData = [
+    { icon: BookOpenIcon, title: "Programa Completo", description: "Aprende do zero a entrar no mundo da barbearia. Acede a aulas sobre cortes, barba, produtos e muito mais." },
+    { icon: ScissorsIcon, title: "Técnicas Modernas", description: "Dentro do curso temos as técnicas mais atuais, quer seja sobre cortes, finalizações ou tendências de mercado." },
+    { icon: SmileIcon, title: "Ideal para Principiantes", description: "Aprende a cortar cabelo e a gerir o teu negócio, independentemente da tua experiência." },
+    { icon: BriefcaseIcon, title: "Ferramentas de Gestão", description: "Acede às melhores ferramentas do mercado. Desde gestão de clientes a marketing para o teu negócio." },
+    { icon: PhoneIcon, title: "Comunidade Exclusiva", description: "Tem acesso a uma comunidade de barbeiros onde podes tirar dúvidas, partilhar trabalhos e fazer networking." },
+    { icon: ClockIcon, title: "Suporte 24h", description: "Estamos sempre disponíveis para te ajudar, 24 horas por dia, 7 dias por semana." }
+];
+const Benefits = () => {
+    return (
+        <section id="vantagens" className="py-16 md:py-24 bg-[#10121A]">
+             <div className="container mx-auto px-6">
+                <div className="text-center max-w-3xl mx-auto mb-16">
+                     <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-white tracking-tighter">
+                        Uma transformação completa, não apenas um curso.
+                    </h2>
+                    <p className="mt-4 text-lg text-gray-400">
+                        Ganha uma vantagem no mercado com ferramentas e conhecimento exclusivo, desenhado para o teu sucesso.
+                    </p>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    {benefitsData.map((benefit, index) => (
+                         <div key={index} className="bg-[#191D28] p-8 rounded-2xl border border-white/10 transition-all duration-300 hover:border-blue-500/50 hover:-translate-y-2 hover:bg-gradient-to-br from-[#191D28] to-[#1F253A]">
+                             <div className="mb-6 inline-block p-4 rounded-full bg-blue-600/10 text-blue-500 shadow-lg shadow-blue-600/20">
+                                <benefit.icon className="h-8 w-8" />
+                            </div>
+                            <h3 className="text-2xl font-bold text-white mb-3">{benefit.title}</h3>
+                            <p className="text-gray-400 leading-relaxed">{benefit.description}</p>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </section>
+    );
+};
+
+// --- From components/Testimonials.tsx ---
+const testimonialsData = [
+    { name: "João Pedro Louro", avatarUrl: "https://i.pravatar.cc/150?u=joao", rating: 5, text: "Entrar no curso foi como descobrir um mapa do tesouro! Uma mina de conhecimento e apoio, com formadores sempre prontos a ajudar. Aprendi muito sobre cortes, negócio e evolução pessoal. Só penso: por que não encontrei este curso antes?" },
+    { name: "Jack", avatarUrl: "https://i.pravatar.cc/150?u=jack", rating: 5, text: "Quando me perguntam se estou arrependido de entrar, ESTOU. ESTOU ARREPENDIDO DE NÃO TER ENTRADO MAIS CEDO NO MELHOR CURSO DE BARBEARIA DO MUNDO!!!!!!!!!!!" },
+    { name: "Rodrigo Freitas", avatarUrl: "https://i.pravatar.cc/150?u=rodrigo", rating: 5, text: "A DIBARBER é um espaço incrível para quem quer aprender mais sobre barbearia. Sinto que evoluí imenso." },
+    { name: "Vambb", avatarUrl: "https://i.pravatar.cc/150?u=vambb", rating: 5, text: "Entrar na Comunidade DIBARBER foi uma das melhores decisões que tomei. O apoio da equipa, a qualidade dos conteúdos e a disponibilidade dos formadores são 5 estrelas." }
+];
+const Rating = ({ rating }) => (
+    <div className="flex items-center space-x-0.5">
+        {[...Array(rating)].map((_, i) => <StarIcon key={i} className="w-5 h-5 text-yellow-400" />)}
+        {[...Array(5 - rating)].map((_, i) => <StarIcon key={i} className="w-5 h-5 text-gray-600" />)}
+    </div>
+);
+const Testimonials = () => {
+    return (
+        <section id="avaliacoes" className="py-16 md:py-24">
+            <div className="container mx-auto px-6">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                    <div className="text-center lg:text-left">
+                        <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-white tracking-tighter mb-6">
+                            Não acredite na nossa palavra. <br/> Acredite na deles.
+                        </h2>
+                        <p className="text-lg text-gray-400 mb-8">
+                            Os nossos membros partilham as suas experiências e sucessos, mostrando como as nossas ferramentas e estratégias os ajudaram a alcançar os seus objetivos.
+                        </p>
+                        <div className="text-center lg:text-left">
+                            <div className="text-5xl font-extrabold text-white">MAIS DE 500</div>
+                            <div className="text-gray-400 tracking-widest text-lg">TESTEMUNHOS REAIS</div>
+                        </div>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-6">
+                         {testimonialsData.map((testimonial) => (
+                            <div key={testimonial.name} className="bg-[#191D28] p-6 rounded-2xl border border-white/10 space-y-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:border-white/20">
+                                <div className="flex items-center space-x-4">
+                                    <img src={testimonial.avatarUrl} alt={testimonial.name} className="w-12 h-12 rounded-full object-cover" />
+                                    <div>
+                                        <h4 className="font-bold text-white text-lg">{testimonial.name}</h4>
+                                        <Rating rating={testimonial.rating} />
+                                    </div>
+                                </div>
+                                <p className="text-gray-400 text-[15px] leading-relaxed italic">"{testimonial.text}"</p>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </div>
+        </section>
+    );
+};
+
+// --- From components/Pricing.tsx ---
+const PricingCard = ({ plan, description, price, period, initialFee, highlight = false, tag, badge, buttonText = "Começa Agora" }) => {
+    const cardClasses = highlight
+        ? "bg-blue-600/10 border-blue-500 ring-2 ring-blue-500"
+        : "bg-gradient-to-b from-[#2a2f42] to-[#191D28] border-white/10";
+    const buttonClasses = highlight
+        ? "bg-blue-600 text-white shadow-[0_0_20px] shadow-blue-600/50 hover:bg-blue-500"
+        : "bg-white text-black hover:bg-gray-200";
+    return (
+        <div className={`relative p-8 rounded-2xl border ${cardClasses} flex flex-col items-center text-center transform transition-all duration-300 hover:scale-105`}>
+            {highlight && <div className="absolute -top-4 bg-gradient-to-r from-blue-500 to-cyan-400 text-white text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wider">Mais Popular</div>}
+            {tag && <div className="absolute top-5 right-5 bg-yellow-400 text-black text-xs font-bold px-3 py-1 rounded-full">{tag}</div>}
+            {badge && <div className="absolute top-5 right-5 bg-cyan-400 text-black text-xs font-bold px-3 py-1 rounded-full">{badge}</div>}
+            <div className="w-12 h-2.5 bg-gray-700 rounded-full mb-6"></div>
+            <h3 className="text-2xl font-bold text-white mb-2">{plan}</h3>
+            <p className="text-gray-400 mb-6 min-h-[40px]">{description}</p>
+            <div className="mb-8 text-center">
+                <span className="text-5xl font-extrabold text-white tracking-tighter">{price}</span>
+                <p className="text-gray-400 font-medium mt-1">{period}</p>
+            </div>
+            {initialFee && <p className="text-gray-400 mb-8 text-lg">{initialFee}</p>}
+            <a href="#" className={`w-full py-3 rounded-lg font-bold transition-all duration-300 ${buttonClasses}`}>
+                {buttonText}
+            </a>
+        </div>
+    );
+};
+const Pricing = () => {
+    return (
+        <section id="planos" className="py-16 md:py-24 bg-[#10121A]">
+            <div className="container mx-auto px-6">
+                <div className="text-center max-w-2xl mx-auto mb-16">
+                     <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-white tracking-tighter">
+                        Escolhe o plano ideal para ti.
+                    </h2>
+                    <p className="mt-4 text-lg text-gray-400">
+                        Tens acesso a tudo o que precisas para começar a tua jornada hoje mesmo!
+                    </p>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                    <PricingCard 
+                        plan="Curso DIBARBER"
+                        description="Acesso vitalício a todo o conteúdo do curso, comunidade e atualizações."
+                        price="250€"
+                        period="Pagamento Único"
+                        buttonText="Comprar Curso"
+                    />
+                    <PricingCard 
+                        plan="Mentoria DIBARBER"
+                        description="Todo o conteúdo do curso, mais uma mentoria 1:1 de 1h30 e acesso a produtos exclusivos."
+                        price="830€"
+                        period="Pagamento Único"
+                        highlight={true}
+                        tag="Acelera o teu sucesso"
+                        buttonText="Agendar Mentoria"
+                    />
+                </div>
+                <div className="mt-16 max-w-4xl mx-auto bg-gradient-to-r from-green-500/10 via-cyan-500/10 to-blue-500/10 border border-white/10 rounded-2xl p-8 flex flex-col sm:flex-row items-center text-center sm:text-left gap-6">
+                    <ShieldCheckIcon className="w-24 h-24 sm:w-16 sm:h-16 text-green-400 flex-shrink-0" />
+                    <div>
+                        <h4 className="text-xl font-bold text-white mb-1">Garantia de Satisfação de 15 Dias</h4>
+                        <p className="text-gray-300">
+                            Se não fizeres um corte bem sucedido durante 15 dias de acordo com os nossos termos, damos-te 100% do dinheiro de volta. Sem perguntas.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    );
+};
+
+// --- From components/FAQ.tsx ---
+const FAQItem = ({ question, answer }) => {
+    const [isOpen, setIsOpen] = useState(false);
+    return (
+        <div className="border-b border-white/10">
+            <button
+                className={`w-full flex justify-between items-center text-left py-6 px-6 rounded-t-lg transition-colors duration-300 ${isOpen ? 'bg-white/5' : ''}`}
+                onClick={() => setIsOpen(!isOpen)}
+            >
+                <span className="text-lg font-medium text-white">{question}</span>
+                <PlusIcon className={`w-6 h-6 text-gray-400 transition-transform duration-300 ${isOpen ? 'rotate-45' : ''}`} />
+            </button>
+            <div
+                className={`grid transition-all duration-500 ease-in-out ${isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}
+            >
+                <div className="overflow-hidden">
+                    <p className="px-6 pb-6 text-gray-400">{answer}</p>
+                </div>
+            </div>
+        </div>
+    );
+};
+const FAQ = () => {
+    const faqData = [
+        { question: "Qual o valor recomendado para investir em material?", answer: "Recomendamos um investimento inicial entre 150€ a 300€ para um kit de qualidade que te permitirá realizar todos os cortes ensinados no curso e atender os teus primeiros clientes." },
+        { question: "O lucro é garantido?", answer: "Não podemos garantir lucros, pois o teu sucesso dependerá do teu esforço, dedicação e da aplicação das técnicas ensinadas. No entanto, fornecemos todas as ferramentas e conhecimentos para maximizar o teu potencial de ganhos." },
+        { question: "O curso inclui algum tipo de certificado?", answer: "Sim, no final do curso, após a conclusão de todos os módulos e avaliações, receberás um certificado de conclusão digital que comprova as tuas novas competências." },
+        { question: "Existe uma política de devolução?", answer: "Sim, temos uma garantia de satisfação de 15 dias. Se dentro desse período, seguires os nossos termos e não sentires que o curso é para ti, devolvemos 100% do teu dinheiro." },
+        { question: "Sobre que tipo de cortes e técnicas dão formação?", answer: "O curso abrange uma vasta gama de técnicas, desde os cortes clássicos como o 'pompadour' e 'buzz cut', até às tendências mais modernas como 'fade', 'taper' e designs com máquina. Também ensinamos técnicas de tesoura, estilização e cuidados com a barba." },
+        { question: "Existe Aconselhamento financeiro?", answer: "O curso inclui módulos sobre a gestão financeira do teu negócio de barbearia, como definir preços, controlar despesas e maximizar lucros. No entanto, não fornecemos aconselhamento financeiro pessoal ou de investimento." }
+    ];
+    return (
+        <section id="faq" className="py-16 md:py-24 relative overflow-hidden">
+            <div className="absolute inset-0" style={{backgroundImage: 'radial-gradient(circle at top left, rgba(37, 99, 235, 0.1), transparent 30%), radial-gradient(circle at bottom right, rgba(37, 99, 235, 0.1), transparent 30%)'}}></div>
+            <div className="container mx-auto px-6 relative">
+                 <div className="text-center max-w-2xl mx-auto mb-16">
+                     <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-white tracking-tighter">
+                        Tens dúvidas?
+                    </h2>
+                    <p className="mt-4 text-lg text-gray-400">
+                       Encontras aqui as respostas para as perguntas mais comuns.
+                    </p>
+                </div>
+                <div className="max-w-3xl mx-auto bg-[#191D28] rounded-2xl border border-white/10 overflow-hidden">
+                    {faqData.map((item, index) => (
+                        <FAQItem key={index} question={item.question} answer={item.answer} />
+                    ))}
+                </div>
+            </div>
+        </section>
+    );
+};
+
+// --- From components/Footer.tsx ---
+const socialLinks = [
+    { Icon: InstagramIcon, href: "#" },
+    { Icon: TwitterIcon, href: "#" },
+    { Icon: FacebookIcon, href: "#" },
+];
+const footerLinks = [
+    { href: "#inicio", label: "Início" },
+    { href: "#vantagens", label: "Vantagens" },
+    { href: "#avaliacoes", label: "Avaliações" },
+    { href: "#planos", label: "Planos" },
+    { href: "#faq", label: "FAQ" },
+];
+const Footer = () => {
+    const handleLinkClick = (e, href) => {
+        e.preventDefault();
+        const targetElement = document.querySelector(href);
+        if (targetElement) {
+            const headerOffset = 80;
+            const elementPosition = targetElement.getBoundingClientRect().top;
+            const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+            window.scrollTo({
+              top: offsetPosition,
+              behavior: "smooth"
+            });
+        }
+    };
+    return (
+        <footer className="bg-[#10121A] border-t border-white/10 py-16">
+            <div className="container mx-auto px-6">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
+                    <div>
+                        <a href="#inicio" onClick={(e) => handleLinkClick(e, '#inicio')} className="text-2xl font-bold text-white tracking-wider mx-auto md:mx-0 inline-block">
+                           DIBARBER
+                        </a>
+                        <p className="text-gray-400 mt-4 max-w-xs mx-auto md:mx-0">
+                            Transforma a tua paixão em lucro real com o nosso programa passo a passo.
+                        </p>
+                    </div>
+                    <div className="md:col-span-2">
+                        <div className="grid grid-cols-2 gap-8">
+                            <div>
+                                <h4 className="font-bold text-white mb-4 tracking-wide">Curso</h4>
+                                <ul className="space-y-3">
+                                    {footerLinks.map(link => (
+                                        <li key={link.href}><a href={link.href} onClick={(e) => handleLinkClick(e, link.href)} className="text-gray-400 hover:text-white transition-colors">{link.label}</a></li>
+                                    ))}
+                                </ul>
+                            </div>
+                             <div>
+                                <h4 className="font-bold text-white mb-4 tracking-wide">Redes Sociais</h4>
+                                <div className="flex justify-center md:justify-start space-x-4">
+                                    {socialLinks.map(({ Icon, href }, index) => (
+                                        <a key={index} href={href} className="text-gray-400 hover:text-white transition-colors">
+                                            <Icon className="w-6 h-6" />
+                                        </a>
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div className="mt-12 pt-8 border-t border-white/10 text-center text-gray-500 text-sm">
+                    <p>&copy; {new Date().getFullYear()} DIBARBER. Todos os direitos reservados.</p>
+                </div>
+            </div>
+        </footer>
+    );
+};
+
+
+// --- From App.tsx ---
+const App = () => {
+  return (
+    <div className="bg-[#08090E] text-white overflow-x-hidden">
+      <Header />
+      <main>
+        <Hero />
+        <VideoSection />
+        <Benefits />
+        <Testimonials />
+        <Pricing />
+        <FAQ />
+      </main>
+      <Footer />
+    </div>
+  );
+};
+
+// --- From index.tsx (Rendering Logic) ---
+const rootElement = document.getElementById('root');
+if (!rootElement) {
+  throw new Error("Could not find root element to mount to");
+}
+const root = ReactDOM.createRoot(rootElement);
+root.render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+);
+
+    </script>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
